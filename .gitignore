@@ -1,0 +1,15 @@
+# Python
+env/
+__pycache__/
+*.pyc
+
+# API Keys
+.env
+
+# React / Node.js
+node_modules/
+dist/
+
+# Local database
+*.db
+*.sqlite3
