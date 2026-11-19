@@ -95,3 +95,41 @@ def generate_ai_word(session: ChainSession) -> str:
     raise RuntimeError(
         "AI failed to generate a valid word after 5 attempts."
     )
+
+def evaluate_creativity(word: str) -> bool:
+    prompt = f"""
+    You are evaluating a word in an English word-chain game.
+
+    Determine whether the following word is creative.
+
+    A creative word is a real English word that is relatively
+    uncommon, unusual, or less frequently used in everyday language.
+
+    Word: {word}
+
+    Rules:
+    - Common everyday words are NOT creative.
+    - Uncommon or unusual English words are creative.
+    - Return ONLY "true" or "false".
+    """
+
+    response = llm.invoke(prompt)
+
+    content = response.content
+
+    if isinstance(content, list):
+        text = "".join(
+            block["text"] if isinstance(block, dict) and "text" in block else str(block)
+            for block in content
+        )
+    else:
+        text = str(content)
+
+    result = text.strip().lower()
+
+    if result == "true":
+        return True
+    elif result == "false":
+        return False
+    else:
+        raise ValueError(f"Unexpected creativity response: {result}")
