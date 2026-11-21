@@ -1,5 +1,6 @@
 from game_logic import ChainSession, create_session
 from agent import handle_player_turn, handle_ai_turn
+from database import finish_game
 
 def start_game(username: str, difficulty: str) -> dict:
     # Step 1: Create a new ChainSession
@@ -30,6 +31,7 @@ def play_round(word: str, session: ChainSession) -> dict:
 
     # Step 3: Handle invalid word
     if not is_valid:
+        finish_game(session)
         return {
             "success": False,
             "message": message,
@@ -40,6 +42,7 @@ def play_round(word: str, session: ChainSession) -> dict:
 
     # Step 4: Check if player completed Round 10
     if session["game_status"] == "completed":
+        finish_game(session)
         return {
             "success": True,
             "message": "Congratulations! You completed all 10 rounds!",
@@ -58,4 +61,20 @@ def play_round(word: str, session: ChainSession) -> dict:
         "player_score": score,
         "ai_word": ai_word,
         "session": session
+    }
+
+
+def quit_game(session: ChainSession) -> dict:
+    if session["game_status"] != "active":
+        raise ValueError("Cannot quit a game that has already ended")
+
+    session["game_status"] = "forfeit"
+    finish_game(session)
+
+    return {
+        "success": True,
+        "message": "Game forfeited successfully.",
+        "game_status": session["game_status"],
+        "final_score": session["total_score"],
+        "rounds_completed": session["current_round"]
     }

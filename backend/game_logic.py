@@ -96,7 +96,7 @@ def process_player_turn(
     is_valid, message = validate_word(word, session)
 
     if not is_valid:
-        session["game_status"] = "forfeit"
+        session["game_status"] = "completed"
         return False, message, 0
 
     # 3. Normalize word
@@ -117,3 +117,10 @@ def process_player_turn(
         return True, "Game completed!", score
 
     return True, "Valid word!", score 
+
+# Check whether the player is win or loss
+def is_game_won(session: ChainSession) -> bool:
+    return (
+        session["game_status"] == "completed"
+        and session["current_round"] == 10
+    )

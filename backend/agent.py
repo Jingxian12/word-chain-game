@@ -36,7 +36,7 @@ def handle_player_turn(word: str, session: ChainSession):
     is_valid, message = validate_word(word, session)
 
     if not is_valid:
-        session["game_status"] = "forfeit"
+        session["game_status"] = "completed"
         return False, message, 0
 
     # Step 2: Ask Agent to evaluate creativity
