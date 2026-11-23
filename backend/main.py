@@ -7,8 +7,6 @@ from typing import Literal
 from database import init_db, get_player_stats, get_leaderboard
 from game_service import start_game, play_round, quit_game
 
-
-
 app = FastAPI(title="Word Chain Game API")
 
 # Allow React Frontend sends requests to FastAPI
