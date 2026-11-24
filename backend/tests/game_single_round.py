@@ -22,3 +22,18 @@ print("AI Word:", result["ai_word"])
 
 print("\nUpdated ChainSession:")
 print(result["session"])
+
+assert result["success"] is True
+assert result["player_score"] in (13, 18)
+assert result["ai_word"] is not None
+assert result["ai_word"].startswith("c")
+
+assert session["current_round"] == 1
+assert session["total_score"] == result["player_score"]
+assert session["used_words"] == [
+    "quixotic", result["ai_word"]
+]
+assert session["last_letter"] == result["ai_word"][-1]
+assert session["game_status"] == "active"
+
+print("\nSingle Round Integration Test - PASS")

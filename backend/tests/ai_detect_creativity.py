@@ -1,3 +1,4 @@
+# TEST whether AI can found creative words or not
 import sys
 from pathlib import Path
 
@@ -8,9 +9,14 @@ from ai_service import evaluate_creativity
 words = [
     "apple",
     "banana",
+    "house",
+    "train",
+    "elephant",
     "serendipity",
     "quixotic",
-    "house"
+    "ephemeral",
+    "ubiquitous",
+    "kaleidoscope"
 ]
 
 for word in words:

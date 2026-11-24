@@ -1,5 +1,6 @@
 import uuid
 from typing import TypedDict, Literal
+from wordfreq import zipf_frequency
 
 # ChainSession Schema (save game status)
 class ChainSession(TypedDict):
@@ -38,23 +39,32 @@ def create_session(
 
     return session
 
-# Check the words user enter
+# Check the words enter by user
 def validate_word(word: str, session: ChainSession) -> tuple[bool, str]:
     word = word.strip().lower()
 
+    # 1. Check empty input
     if not word:
         return False, "Word cannot be empty."
 
-    if not word.isalpha():
-        return False, "Word must contain only letters."
+    # 2. Allow English letters only
+    if not word.isascii() or not word.isalpha():
+        return False, "Word must contain only English letters."
 
+    # 3. Check repeated words (exact match)
     if word in [w.lower() for w in session["used_words"]]:
         return False, "Word has already been used."
 
+    # 4. Check starting letter
     if not word.startswith(session["last_letter"].lower()):
         return False, f"Word must start with '{session['last_letter']}'."
 
+    # 5. Check whether the word is recognized
+    if zipf_frequency(word, "en") <= 0:
+        return False, "Word is not recognized as an English word."
+
     return True, "Valid word."
+
 
 def calculate_score(
     word: str,
@@ -92,26 +102,19 @@ def process_player_turn(
     if session["game_status"] != "active":
         return False, "Game is not active.", 0
 
-    # 2. Validate player's word
-    is_valid, message = validate_word(word, session)
-
-    if not is_valid:
-        session["game_status"] = "completed"
-        return False, message, 0
-
-    # 3. Normalize word
+    # 2. Normalize word
     word = word.strip().lower()
 
-    # 4. Calculate score
+    # 3. Calculate score
     score = calculate_score(word, is_creative, session)
 
-    # 5. Update session
+    # 4. Update session
     session["total_score"] += score
     session["used_words"].append(word)
     session["last_letter"] = word[-1]
     session["current_round"] += 1
 
-    # 6. Check game completion
+    # 5. Check game completion
     if session["current_round"] >= 10:
         session["game_status"] = "completed"
         return True, "Game completed!", score

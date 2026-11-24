@@ -39,7 +39,10 @@ class TurnRequest(BaseModel):
 
 
 # API Endpoints
-
+@app.get("/")
+def root():
+    return {"message": "Word Chain Game API is running."}
+    
 # -------------------------
 # Endpoint 1 : Start Game
 # -------------------------
@@ -73,9 +76,24 @@ def play_turn_endpoint(game_id: str, request: TurnRequest):
             detail="Game has already ended"
         )
 
-    result = play_round(request.word, session)
-    return result
+    try:
+        return play_round(request.word, session)
 
+    except RuntimeError as err:
+        print(f"Game processing error: {err}")
+
+        raise HTTPException(
+            status_code=503,
+            detail="AI failed to process the turn. Please try again."
+        ) from err
+
+    except Exception as err:
+        print(f"Game processing error: {err}")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to process the turn. Please try again."
+        ) from err
 
 # ---------------------------------------
 # Endpoint 3 : Check current ChainSession
@@ -151,7 +169,7 @@ def get_leaderboard_endpoint():
             "rank": rank,
             "username": player[0],
             "best_score": player[1],
-            "total_wins": player[2]
+            "difficulty": player[2]
         })
 
     return {"leaderboard": leaderboard}

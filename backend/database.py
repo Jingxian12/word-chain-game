@@ -1,6 +1,7 @@
 import sqlite3
 import json
 from pathlib import Path
+from contextlib import closing
 from game_logic import ChainSession, is_game_won
 
 # DATABASE location
@@ -10,10 +11,10 @@ DB_PATH = Path(__file__).resolve().parent / "word_chain.db"
 def get_connection():
     return sqlite3.connect(DB_PATH)
 
-
+# Initialize Database
 def init_db():
     # conn = Database Connection Object
-    with get_connection() as conn:
+    with closing(get_connection()) as conn, conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS games (
                 game_id TEXT PRIMARY KEY,
@@ -62,7 +63,7 @@ def save_game(session: ChainSession, conn):
 
 # Print out results on terminal
 def get_game(game_id: str):
-    with get_connection() as conn:
+    with closing(get_connection()) as conn, conn:
         cursor = conn.execute("""
             SELECT *
             FROM games
@@ -158,7 +159,7 @@ def update_player_stats(session: ChainSession, conn):
 
 # Print out results on terminal
 def get_player_stats(username: str):
-    with get_connection() as conn:
+    with closing(get_connection()) as conn, conn:
         return conn.execute("""
             SELECT *
             FROM player_stats
@@ -181,12 +182,24 @@ def finish_game(session: ChainSession):
 
 
 def get_leaderboard():
-    with get_connection() as conn:
-        cursor = conn.execute("""
-            SELECT username, best_score, total_wins
-            FROM player_stats
-            ORDER BY best_score DESC
+    with closing(get_connection()) as conn:
+        return conn.execute("""
+            WITH ranked_games AS (
+                SELECT username, final_score, difficulty,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY username
+                        ORDER BY final_score DESC,
+                            CASE difficulty
+                                WHEN 'hard' THEN 3
+                                WHEN 'medium' THEN 2
+                                WHEN 'easy' THEN 1
+                            END DESC
+                    ) AS row_num
+                FROM games
+            )
+            SELECT username, final_score, difficulty
+            FROM ranked_games
+            WHERE row_num = 1
+            ORDER BY final_score DESC, username ASC
             LIMIT 10
-        """)
-
-        return cursor.fetchall()
+        """).fetchall()

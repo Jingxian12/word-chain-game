@@ -1,13 +1,14 @@
 from langchain.agents import create_agent
 from langchain.tools import tool
 from ai_service import llm, evaluate_creativity,generate_ai_word,validate_ai_word
+from game_logic import ChainSession,validate_word, process_player_turn
 import json
 
 
 # Tool: Evaluate word creativity
 @tool
 def check_creativity(word: str) -> bool:
-    """Determine whether an English word is uncommon or creative."""
+    """Determine whether an English word is uncommon or not."""
     return evaluate_creativity(word)
 
 @tool
@@ -29,7 +30,6 @@ agent = create_agent(
     )
 )
 
-from game_logic import ChainSession,validate_word, process_player_turn
 
 def handle_player_turn(word: str, session: ChainSession):
     # Step 1: Validate player's word
