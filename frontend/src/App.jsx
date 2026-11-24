@@ -1,3 +1,5 @@
+// npm run dev
+
 // Import the useState Hook from React
 import { useState } from "react";
 import "./App.css";
@@ -34,6 +36,15 @@ function App() {
   const [leaderboard, setLeaderboard] = useState([]);
 
   // =============================== 2.FUNCTION =============================================
+  // Connect API error function
+  function handleApiError(err) {
+    console.log("API Error:", err);
+    if (err instanceof TypeError) {
+      setError("Unable to connect to the backend. Please ensure the FastAPI server is running.");
+    } else {
+      setError(err.message);
+    }
+  }
   // NOTES: async(javascript) = define function, async use FETCH call API
   // A) FETCH Start Game 
   async function handleStartGame() {
@@ -71,7 +82,7 @@ function App() {
       ]);
     } catch (err) {
       // - Display the error message if something fails
-      setError(err.message);
+      handleApiError(err);
     } finally {
       // - Stop loading interface whether the request succeeds or fails
       setLoading(false);
@@ -146,7 +157,7 @@ function App() {
       setWord("");
     } catch (err) {
       // - Display an error if the request fails
-      setError(err.message);
+      handleApiError(err);
     } finally {
       // - Stop loading after the request finishes
       setLoading(false);
@@ -188,7 +199,7 @@ function App() {
       setShowQuitModal(false);
 
     } catch (err) {
-      setError(err.message);
+      handleApiError(err);
       // Keep the modal open if the request fails
     } finally {
       setLoading(false);
@@ -235,7 +246,7 @@ function App() {
       setView("stats");
 
     } catch (err) {
-      setError(err.message);
+      handleApiError(err);
     } finally {
       setLoading(false);
     }
@@ -264,7 +275,7 @@ function App() {
       setView("leaderboard");
 
     } catch (err) {
-      setError(err.message);
+      handleApiError(err);
     } finally {
       setLoading(false);
     }
@@ -350,7 +361,7 @@ function App() {
                       <th>Rank</th>
                       <th>Player</th>
                       <th>Best Score</th>
-                      <th>Wins</th>
+                      <th>Difficulty</th>
                     </tr>
                   </thead>
 
@@ -369,7 +380,10 @@ function App() {
 
                         <td>{player.username}</td>
                         <td>{player.best_score}</td>
-                        <td>{player.total_wins}</td>
+                        <td>
+                          {player.difficulty.charAt(0).toUpperCase() + //make first letter capital 
+                            player.difficulty.slice(1)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -602,6 +616,8 @@ function App() {
                     : "Game Over!"}
                 </h2>
 
+                {error && <p className="error-message">{error}</p>}
+
                 <p>Final Score: {game.session.total_score}</p>
                 <p>Rounds Completed: {game.session.current_round} / 10</p>
 
@@ -621,8 +637,6 @@ function App() {
             )}
           </>
         )}
-
-        {error && <p className="error-message">{error}</p>}
 
         {/* Quit Confirmation Modal */}
         {showQuitModal && (
@@ -663,6 +677,10 @@ function App() {
               </div>
             </div>
           </div>
+        )}
+
+        {error && (!game || game.session.game_status === "active") && (
+          <p className="error-message">{error}</p>
         )}
 
       </div>

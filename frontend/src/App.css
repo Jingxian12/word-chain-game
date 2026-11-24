@@ -72,6 +72,7 @@
 .error-message {
   color: #dc2626 !important;
   text-align: center;
+  margin-top: 20px;
 }
 
 .chat-container {
@@ -336,11 +337,19 @@
   box-shadow: none;
 }
 
-/* Hover effect */
-.home-navigation .home-nav-button:hover {
+/* Hover effect for enabled navigation buttons */
+.home-navigation .home-nav-button:hover:not(:disabled) {
   background: transparent;
   color: #2563eb;
   text-decoration: underline;
+}
+
+/* Disabled navigation buttons */
+.home-navigation .home-nav-button:disabled {
+  background: transparent;
+  color: #6b7280;
+  text-decoration: none;
+  cursor: not-allowed;
 }
 
 /* Divider between navigation links */
