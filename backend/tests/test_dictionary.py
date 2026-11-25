@@ -9,7 +9,7 @@ test_words = [
     "ephemeral",
     "elephant",
     "xyzabc",
-    "elephantxyz",
+    "elephantxyz"
 ]
 
 for word in test_words:

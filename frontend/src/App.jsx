@@ -520,7 +520,7 @@ function App() {
 
             <div className="game-stats">
               <div>
-                <strong>Round</strong>
+                <strong>Round Completed</strong>
                 <span>{game.session.current_round} / 10</span>
               </div>
 
@@ -553,6 +553,12 @@ function App() {
                   {message.role === "player" && message.score !== undefined && (
                     <div className="message-score">
                       +{message.score} pts
+
+                      {message.cascadeStreak > 0 && (
+                        <span className="creative-bonus">
+                          {" "}· ✨ Creative Word
+                        </span>
+                      )}
 
                       {message.cascadeStreak >= 3 && (
                         <span className="cascade-bonus">

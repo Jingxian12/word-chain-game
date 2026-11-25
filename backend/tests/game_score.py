@@ -17,7 +17,7 @@ def test_scoring():
         ("hippopotamus", True, 37, 3),
         ("syzygy", True, 31, 4),
         ("rabbit", False, 11, 0),
-        ("telescope", True, 19, 1),
+        ("telescope", False, 14, 0),
     ]
     print( "Game 1:")
     for word, is_creative, expected_score, expected_streak in test_cases:

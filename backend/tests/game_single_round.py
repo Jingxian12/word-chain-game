@@ -1,5 +1,7 @@
 import sys
 from pathlib import Path
+from io import StringIO
+from contextlib import redirect_stdout
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
@@ -12,12 +14,20 @@ session = create_session("Player1", "easy")
 print("Before Round:")
 print(session)
 
-result = play_round("quixotic", session)
+# Capture internal print output
+captured_output = StringIO()
+
+with redirect_stdout(captured_output):
+    result = play_round("quixotic", session)
 
 print("\nRound Result:")
 print("Success:", result["success"])
 print("Message:", result["message"])
 print("Player Score:", result["player_score"])
+
+# Display captured AI generation output
+print("\nAI Word Generation:")
+print(captured_output.getvalue(), end="")
 print("AI Word:", result["ai_word"])
 
 print("\nUpdated ChainSession:")

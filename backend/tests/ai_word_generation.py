@@ -47,7 +47,10 @@ def test_ai_generation():
                 raise
 
 def test_hard_mode_retry():
-    print("\nTesting Hard Mode Retry Logic")
+    print()
+    print("=================================")
+    print("Testing Hard Mode Retry Logic")
+    print()
 
     session = create_session("test_user", "hard")
     session["used_words"] = ["apple"]
@@ -86,5 +89,5 @@ def test_hard_mode_retry():
         print("Hard Mode Retry Logic - PASS")
 
 if __name__ == "__main__":
-    # test_ai_generation()
+    #test_ai_generation()
     test_hard_mode_retry()
