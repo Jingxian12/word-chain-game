@@ -45,7 +45,7 @@ Create a `.env` file inside the `backend/` directory and add:
 GOOGLE_API_KEY=your_api_key_here
 ```
 
-Replace `your_api_key_here` with a valid Gemini API key obtained from [Google AI Studio](https://aistudio.google.com/apikey).
+Replace `your_api_key_here` with a valid Gemini API key obtained from Google AI Studio
 
 ## 5. Frontend Setup
 

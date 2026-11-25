@@ -18,7 +18,7 @@ Backend test scripts are located in the `backend/tests/` directory.
 
 **Test Script:** `backend/tests/test_dictionary.py`
 
-**Objective:** Verify whether the `wordfreq` library can distinguish recognized English words from invalid words using the `zipf_frequency()` function. Need apply for `validate_word()` in `game_logic.py`
+**Objective:** Verify whether the `wordfreq` library can distinguish recognized English words from invalid words using the `zipf_frequency()` function. After that need apply for `validate_word()` in `game_logic.py`
 
 Valid English word is considered recognized when its Zipf frequency is greater than zero.
 
@@ -71,13 +71,13 @@ Valid English word is considered recognized when its Zipf frequency is greater t
 
 **Result:** All nine test cases passed across the three difficulty levels. When the LLM generated words that did not meet the required word length, such as "elephant" in Easy Mode and "effervescence" in Hard Mode, the function successfully rejected them and regenerated valid words.
 
-**Design Note:** Easy and Medium modes are limited to a maximum of five generation attempts to reduce unnecessary Gemini API calls and associated costs. Hard Mode continues retrying until a valid word is generated, as required by the assessment.
+**Design Note:** Easy and Medium modes are limited to a maximum of 5 generation attempts to reduce unnecessary Gemini API calls and associated costs. Hard Mode continues retrying until a valid word is generated, as required by the assessment.
 
 #### 2.4.2 Hard Mode Retry Mechanism
 
-**Objective:** Verify whether Hard Mode continues retrying beyond five attempts until a word satisfies all validation rules, including the no-S constraint.
+**Objective:** Verify whether Hard Mode continues retrying beyond 5 attempts until a word satisfies all validation rules, including the no-S constraint.
 
-**Testing Method:** Mock LLM responses were used to simulate five consecutive invalid words ending with "s", followed by a valid word.
+**Testing Method:** Mock LLM responses were used to simulate 5 consecutive invalid words ending with "s", followed by a valid word.
 
 **Test Output:**
 
@@ -311,7 +311,7 @@ This section verifies whether different game outcomes are correctly handled and 
 
 ![Incorrect Starting Letter](screenshot/frontend_test/3.3.2_lose_wrongFirstLetter.png)
 
-**Result:** The player entered "aq", which did not start with the required letter "e". The game ended immediately, and the appropriate error message was displayed. No points were awarded, and the completed rounds remained unchanged.
+**Result:** The player entered "addictive", which did not start with the required letter "e". The game ended immediately, and the appropriate error message was displayed. No points were awarded, and the completed rounds remained unchanged.
 
 **C. Repeated Word**
 
