@@ -24,7 +24,7 @@ Valid English word is considered recognized when its Zipf frequency is greater t
 
 **Test Output:**
 
-![Word Recognition Test Results](screenshot/backend_test/2.1_word_frequency_testing.png)
+![Word Recognition Test Results](screenshots/backend_test/2.1_word_frequency_testing.png)
 
 **Result:** 8/8 test cases passed based on the observed output. All six English words were recognized, while both invalid words were rejected.
 
@@ -39,7 +39,7 @@ Valid English word is considered recognized when its Zipf frequency is greater t
 
 **Test Output:**
 
-![Scoring and Cascade Test Results](screenshot/backend_test/2.2_game_score.png)
+![Scoring and Cascade Test Results](screenshots/backend_test/2.2_game_score.png)
 
 **Result:** All calculated scores and cascade streak values matched the expected results.
 
@@ -51,7 +51,7 @@ Valid English word is considered recognized when its Zipf frequency is greater t
 
 **Test Output:**
 
-![AI Creativity Evaluation Test Results](screenshot/backend_test/2.3_ai_detect_creativity.png)
+![AI Creativity Evaluation Test Results](screenshots/backend_test/2.3_ai_detect_creativity.png)
 
 **Result:** The function successfully returned Boolean values for all 10 test words. Common words such as "apple" and "banana" were classified as non-creative, while words such as "serendipity", "quixotic", and "ephemeral" were classified as creative.
 
@@ -67,7 +67,7 @@ Valid English word is considered recognized when its Zipf frequency is greater t
 
 **Test Output:**
 
-![AI Word Generation Test Results](screenshot/backend_test/2.4.1_ai_word_generation.png)
+![AI Word Generation Test Results](screenshots/backend_test/2.4.1_ai_word_generation.png)
 
 **Result:** All nine test cases passed across the three difficulty levels. When the LLM generated words that did not meet the required word length, such as "elephant" in Easy Mode and "effervescence" in Hard Mode, the function successfully rejected them and regenerated valid words.
 
@@ -81,7 +81,7 @@ Valid English word is considered recognized when its Zipf frequency is greater t
 
 **Test Output:**
 
-![Hard Mode Retry Test Results](screenshot/backend_test/2.4.2_hard_mode_retry.png)
+![Hard Mode Retry Test Results](screenshots/backend_test/2.4.2_hard_mode_retry.png)
 
 **Result:** The function successfully rejected all five invalid words ending with "s" and continued retrying until it accepted "ephemeral" on the sixth attempt.
 
@@ -95,7 +95,7 @@ Valid English word is considered recognized when its Zipf frequency is greater t
 
 **Test Output:**
 
-![Agent Tool Integration Test Results](screenshot/backend_test/2.5.1_agent_tools.png)
+![Agent Tool Integration Test Results](screenshots/backend_test/2.5.1_agent_tools.png)
 
 **Result:**
 
@@ -110,7 +110,7 @@ Valid English word is considered recognized when its Zipf frequency is greater t
 
 **Test Output:**
 
-![Player Turn Processing Test Results](screenshot/backend_test/2.5.2_agent_player_turn.png)
+![Player Turn Processing Test Results](screenshots/backend_test/2.5.2_agent_player_turn.png)
 
 **Result:** The word "quixotic" was successfully validated and classified as creative, resulting in a score of 18 points. The ChainSession was correctly updated with the new round count, total score, used words, last letter, and cascade streak.
 
@@ -122,7 +122,7 @@ Valid English word is considered recognized when its Zipf frequency is greater t
 
 **Test Output:**
 
-![AI Turn Processing Test Results](screenshot/backend_test/2.5.3_agent_ai_turn.png)
+![AI Turn Processing Test Results](screenshots/backend_test/2.5.3_agent_ai_turn.png)
 
 **Result:** The function successfully rejected two invalid words, "cat" and "cup", that did not meet the Easy Mode word length requirement before generating a valid word, "cold".
 
@@ -136,7 +136,7 @@ The ChainSession correctly updated the used words and last letter, while the pla
 
 **Test Output:**
 
-![Single Round Integration Test Results](screenshot/backend_test/2.6_game_single_round.png)
+![Single Round Integration Test Results](screenshots/backend_test/2.6_game_single_round.png)
 
 **Result:** The player's word "quixotic" was successfully validated and awarded 18 points. The AI rejected two invalid words before generating a valid word, "card".
 
@@ -154,7 +154,7 @@ The ChainSession was correctly updated with the player's score, round count, use
 
 **Test Output:**
 
-![Database and Game Records Test Results](screenshot/backend_test/2.7.1_game_records.png)
+![Database and Game Records Test Results](screenshots/backend_test/2.7.1_game_records.png)
 
 **Result:** The database and both required tables were successfully initialized. Three game scenarios were tested:
 
@@ -171,7 +171,7 @@ All game records were correctly stored with their corresponding scores, complete
 
 **Test Output:**
 
-![Player Statistics Test Results](screenshot/backend_test/2.7.2_player_statistics.png)
+![Player Statistics Test Results](screenshots/backend_test/2.7.2_player_statistics.png)
 
 **Result:** All player statistics matched the expected values after three game sessions.
 
@@ -191,7 +191,7 @@ The win streak increased after a win and correctly reset after a loss.
 
 **Test Output:**
 
-![Game Finalization Test Results](screenshot/backend_test/2.7.3_finish_game.png)
+![Game Finalization Test Results](screenshots/backend_test/2.7.3_finish_game.png)
 
 **Result:**
 
@@ -210,7 +210,7 @@ The win streak increased after a win and correctly reset after a loss.
 
 **Test Output:**
 
-![Session Rollback Test Results](screenshot/backend_test/2.8_session_rollback.png)
+![Session Rollback Test Results](screenshots/backend_test/2.8_session_rollback.png)
 
 **Result:** The simulated AI generation failure was successfully handled, and all nine ChainSession fields were restored to their original values. No game finalization or database saving operation was triggered.
 
@@ -219,7 +219,7 @@ This ensures that the player can retry the round without losing their previous g
 
 ## 3. Frontend Testing
 
-Manual testing was conducted to verify frontend functionality, gameplay behaviour, user interface updates, and error handling. Screenshots were captured as evidence of the test results.
+Manual testing was conducted to verify frontend functionality, gameplay behaviour, user interface updates, and error handling. screenshotss were captured as evidence of the test results.
 
 ### 3.1 Game Initialization
 
@@ -229,11 +229,11 @@ Manual testing was conducted to verify frontend functionality, gameplay behaviou
 
 **Game Setup:**
 
-![Game Setup](screenshot/frontend_test/3.1.1_game_setup.png)
+![Game Setup](screenshots/frontend_test/3.1.1_game_setup.png)
 
 **Game Started:**
 
-![Game Started](screenshot/frontend_test/3.1.2_game_started.png)
+![Game Started](screenshots/frontend_test/3.1.2_game_started.png)
 
 **Result:** The player successfully started a new game in Easy Mode. The username and selected difficulty were correctly displayed, and the AI generated the opening word "apple".
 
@@ -243,7 +243,7 @@ The round count, score, and cascade streak were correctly initialized to zero. T
 
 Gameplay testing was conducted across all three difficulty levels to verify word chaining, score calculation, round progression, AI responses, and game completion.
 
-**Screenshot Note:** The chat history container was temporarily expanded for documentation purposes to capture the entire game session in a single screenshot and reduce the number of screenshots required. In the actual application, the chat history is displayed within a scrollable container.
+**screenshots Note:** The chat history container was temporarily expanded for documentation purposes to capture the entire game session in a single screenshots and reduce the number of screenshotss required. In the actual application, the chat history is displayed within a scrollable container.
 
 #### 3.2.1 Easy Mode
 
@@ -251,7 +251,7 @@ Gameplay testing was conducted across all three difficulty levels to verify word
 
 **Test Output:**
 
-![Easy Mode Gameplay](screenshot/frontend_test/3.2.1_easy_mode.png)
+![Easy Mode Gameplay](screenshots/frontend_test/3.2.1_easy_mode.png)
 
 **Result:** The player successfully completed all 10 rounds with a final score of 106 points. All AI-generated words satisfied the Easy Mode word length requirement of 4–6 letters.
 
@@ -263,7 +263,7 @@ The round count, score, and chat history were correctly updated throughout the g
 
 **Test Output:**
 
-![Medium Mode Gameplay](screenshot/frontend_test/3.2.2_medium_mode.png)
+![Medium Mode Gameplay](screenshots/frontend_test/3.2.2_medium_mode.png)
 
 **Result:** The player successfully completed all 10 rounds with a final score of 109 points. All AI-generated words satisfied the Medium Mode word length requirement of 6–8 letters.
 
@@ -276,7 +276,7 @@ The word "yare" was classified as creative and awarded 15 points, with the Creat
 
 **Test Output:**
 
-![Hard Mode Gameplay](screenshot/frontend_test/3.2.3_hard_mode.png)
+![Hard Mode Gameplay](screenshots/frontend_test/3.2.3_hard_mode.png)
 
 **Result:** The player successfully completed all 10 rounds with a final score of 116 points. All AI-generated words satisfied the Hard Mode word length requirement of 8–12 letters, and none ended with the letter "s".
 
@@ -290,7 +290,7 @@ This section verifies whether different game outcomes are correctly handled and 
 
 **Test Output:**
 
-![Win Scenario](screenshot/frontend_test/3.3.1_win.png)
+![Win Scenario](screenshots/frontend_test/3.3.1_win.png)
 
 **Result:** The winning message "You Win!" was correctly displayed after the player successfully completed all 10 rounds. The final score and completed rounds were accurately displayed.
 
@@ -300,7 +300,7 @@ This section verifies whether different game outcomes are correctly handled and 
 
 **Test Output:**
 
-![Invalid English Word](screenshot/frontend_test/3.3.2_lose_invalidWord.png)
+![Invalid English Word](screenshots/frontend_test/3.3.2_lose_invalidWord.png)
 
 **Result:** The player entered an unrecognized English word, "eqqwe". The game ended immediately, and the appropriate error message was displayed. No points were awarded, and the completed rounds remained unchanged.
 
@@ -309,7 +309,7 @@ This section verifies whether different game outcomes are correctly handled and 
 
 **Test Output:**
 
-![Incorrect Starting Letter](screenshot/frontend_test/3.3.2_lose_wrongFirstLetter.png)
+![Incorrect Starting Letter](screenshots/frontend_test/3.3.2_lose_wrongFirstLetter.png)
 
 **Result:** The player entered "addictive", which did not start with the required letter "e". The game ended immediately, and the appropriate error message was displayed. No points were awarded, and the completed rounds remained unchanged.
 
@@ -317,7 +317,7 @@ This section verifies whether different game outcomes are correctly handled and 
 
 **Test Output:**
 
-![Repeated Word](screenshot/frontend_test/3.3.2_lose_repeat.PNG)
+![Repeated Word](screenshots/frontend_test/3.3.2_lose_repeat.PNG)
 
 **Result:** The player entered "eagle", which had already been used by the AI. The game ended immediately, and the error message "Word has already been used." was correctly displayed.
 
@@ -328,7 +328,7 @@ The previous score of 30 points and 3 completed rounds remained unchanged.
 
 **Test Output:**
 
-![Invalid Characters](screenshot/frontend_test/3.3.2_lose_numbers.png)
+![Invalid Characters](screenshots/frontend_test/3.3.2_lose_numbers.png)
 
 **Result:** The player entered "eagle123", which contained numeric characters. The game ended immediately, and the error message "Word must contain only English letters." was correctly displayed.
 
@@ -342,11 +342,11 @@ When the player attempted to quit the game, a confirmation dialog was displayed 
 
 **Quit Confirmation Dialog:**
 
-![Quit Confirmation Dialog](screenshot/frontend_test/3.3.3_forfeitNotify.png)
+![Quit Confirmation Dialog](screenshots/frontend_test/3.3.3_forfeitNotify.png)
 
 **Game Forfeited:**
 
-![Game Forfeited](screenshot/frontend_test/3.3.3_forfeit.png)
+![Game Forfeited](screenshots/frontend_test/3.3.3_forfeit.png)
 
 **Result:** After confirming, the "Game Forfeited" message, final score, and completed rounds were correctly displayed.
 
@@ -356,14 +356,14 @@ When the player attempted to quit the game, a confirmation dialog was displayed 
 
 **A. Creativity Bonus**
 
-![Creativity Bonus](screenshot/frontend_test/3.4_creativeWord.png)
+![Creativity Bonus](screenshots/frontend_test/3.4_creativeWord.png)
 
 **Result:** The word "ephemeral" was classified as creative and awarded 19 points (10 base points + 5 creativity bonus + 4 word length bonus). The Creative Word indicator was displayed, and the cascade streak increased to 1.
 
 
 **B. Cascade Multiplier Activation**
 
-![Cascade Multiplier Activation](screenshot/frontend_test/3.4_cascade_x3.PNG)
+![Cascade Multiplier Activation](screenshots/frontend_test/3.4_cascade_x3.PNG)
 
 **Result:** When the cascade streak reached 3, the ×2 multiplier was activated. The word "nascent" was awarded 32 points ((10 + 5) × 2 + 2 word length bonus).
 
@@ -371,7 +371,7 @@ Both the Creative Word and Cascade ×2 indicators were correctly displayed.
 
 **C. Cascade Reset**
 
-![Cascade Reset](screenshot/frontend_test/3.4_reset.png)
+![Cascade Reset](screenshots/frontend_test/3.4_reset.png)
 
 **Result:** After the player entered the non-creative word "eat", the cascade streak was reset to 0, and the multiplier was no longer applied. The player received 10 points, increasing the total score from 125 to 135.
 
@@ -382,7 +382,7 @@ Both the Creative Word and Cascade ×2 indicators were correctly displayed.
 
 **Test Output:**
 
-![Player Statistics](screenshot/frontend_test/3.5_player_statistics.PNG)
+![Player Statistics](screenshots/frontend_test/3.5_player_statistics.PNG)
 
 **Result:** The player statistics were successfully displayed, including total games, best score, average score, total wins, wins by difficulty, and current win streak. The current win streak represents consecutive wins (e.g., 0 means no active winning streak, while 2 means two consecutive wins)..
 
@@ -393,7 +393,7 @@ Both the Creative Word and Cascade ×2 indicators were correctly displayed.
 
 **Test Output:**
 
-![Leaderboard](screenshot/frontend_test/3.6_leaderboard.PNG)
+![Leaderboard](screenshots/frontend_test/3.6_leaderboard.PNG)
 
 **Result:** The leaderboard successfully displayed top 10 players ranked in descending order of their best scores. The corresponding difficulty levels were displayed, and the top three players were highlighted with gold, silver, and bronze medal icons.
 
@@ -403,21 +403,21 @@ Both the Creative Word and Cascade ×2 indicators were correctly displayed.
 
 **A. Empty Username**
 
-![Empty Username](screenshot/frontend_test/3.7.1_empty_username.png)
+![Empty Username](screenshots/frontend_test/3.7.1_empty_username.png)
 
 **Result:** The Start Game button remained disabled when the username field was empty, preventing the player from starting a game without a username.
 
 
 **B. Empty Word**
 
-![Empty Word](screenshot/frontend_test/3.7.2_empty_word.png)
+![Empty Word](screenshots/frontend_test/3.7.2_empty_word.png)
 
 **Result:** The Submit Word button remained disabled when the word input field was empty, preventing empty word submissions.
 
 
 **C. Backend Disconnection**
 
-![Backend Disconnection](screenshot/frontend_test/3.7.3_backend_disconnection.png)
+![Backend Disconnection](screenshots/frontend_test/3.7.3_backend_disconnection.png)
 
 **Result:** When the backend server was unavailable, an appropriate connection error message was displayed. The score, completed rounds, cascade streak, and chat history remained unchanged on the frontend.
 
@@ -432,11 +432,11 @@ API testing was conducted using FastAPI Swagger UI to verify endpoint functional
 
 **Request Body:**
 
-![Start Game Request](screenshot/api_test/4.1_requestBody.png)
+![Start Game Request](screenshots/api_test/4.1_requestBody.png)
 
 **Response:**
 
-![Start Game Response](screenshot/api_test/4.1_httpCode_responseBody.png)
+![Start Game Response](screenshots/api_test/4.1_httpCode_responseBody.png)
 
 **Result:** The API returned HTTP 200 OK, successfully generated the opening word "apple", and returned a complete ChainSession with the correct initial values.
 
@@ -446,11 +446,11 @@ API testing was conducted using FastAPI Swagger UI to verify endpoint functional
 
 **Request Body:**
 
-![Play Turn Request](screenshot/api_test/4.2_requestBody.png)
+![Play Turn Request](screenshots/api_test/4.2_requestBody.png)
 
 **Response:**
 
-![Play Turn Response](screenshot/api_test/4.2_http_responseBody.png)
+![Play Turn Response](screenshots/api_test/4.2_http_responseBody.png)
 
 **Result:** The API returned HTTP 200 OK, successfully processed the player's word "eagle", awarded 10 points, and generated the AI word "earth". The updated ChainSession was returned with the correct score, completed rounds, used words, and last letter.
 
@@ -460,11 +460,11 @@ API testing was conducted using FastAPI Swagger UI to verify endpoint functional
 
 **Request Parameter:**
 
-![Get Game State Request](screenshot/api_test/4.3_requestBody.PNG)
+![Get Game State Request](screenshots/api_test/4.3_requestBody.PNG)
 
 **Response:**
 
-![Get Game State Response](screenshot/api_test/4.3_http_responseBody.PNG)
+![Get Game State Response](screenshots/api_test/4.3_http_responseBody.PNG)
 
 **Result:** The API returned HTTP 200 OK and successfully retrieved the current ChainSession. All session values remained consistent with the updated ChainSession returned in Section 4.2.
 
@@ -474,11 +474,11 @@ API testing was conducted using FastAPI Swagger UI to verify endpoint functional
 
 **Request Parameter:**
 
-![Quit Game Request](screenshot/api_test/4.4_requestBody.PNG)
+![Quit Game Request](screenshots/api_test/4.4_requestBody.PNG)
 
 **Response:**
 
-![Quit Game Response](screenshot/api_test/4.4_http_responseBody.PNG)
+![Quit Game Response](screenshots/api_test/4.4_http_responseBody.PNG)
 
 **Result:** The API returned HTTP 200 OK and successfully changed the game status to "forfeit", while retaining the final score of 10 points and 1 completed round.
 
@@ -489,11 +489,11 @@ API testing was conducted using FastAPI Swagger UI to verify endpoint functional
 
 **Request Parameter:**
 
-![Player Statistics Request](screenshot/api_test/4.5_requestBody.PNG)
+![Player Statistics Request](screenshots/api_test/4.5_requestBody.PNG)
 
 **Response:**
 
-![Player Statistics Response](screenshot/api_test/4.5_http_responseBody.PNG)
+![Player Statistics Response](screenshots/api_test/4.5_http_responseBody.PNG)
 
 **Result:** The API returned HTTP 200 OK and successfully retrieved the player's statistics. The statistics correctly reflected the forfeited game, with 1 total game, a best and average score of 10, and 0 wins.
 
@@ -504,10 +504,10 @@ API testing was conducted using FastAPI Swagger UI to verify endpoint functional
 
 **Request:** No parameters or request body required.
 
-![Leaderboard Request](screenshot/api_test/4.6_no_requestBody.PNG)
+![Leaderboard Request](screenshots/api_test/4.6_no_requestBody.PNG)
 
 **Response:**
 
-![Leaderboard Response](screenshot/api_test/4.6_http_responseBody.PNG)
+![Leaderboard Response](screenshots/api_test/4.6_http_responseBody.PNG)
 
 **Result:** The API returned HTTP 200 OK and successfully retrieved the leaderboard, including player rankings, usernames, best scores, and corresponding difficulty levels. The newly recorded score of 10 points for "api_test_user" appeared at rank 4.

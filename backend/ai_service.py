@@ -102,10 +102,10 @@ def generate_ai_word(session: ChainSession) -> str:
 
     # Step 2: Retry up to 5 times(Easy and medium modes)
     attempt = 0
-    max_attempts = 5
+    max_attempts = 10 if difficulty == "hard" else 5
 
     # Hard mode retries until a valid word is generated.
-    while session["difficulty"] == "hard" or attempt < max_attempts:
+    while attempt < max_attempts:
         attempt += 1
         response = llm.invoke(prompt)
 
@@ -135,7 +135,7 @@ def generate_ai_word(session: ChainSession) -> str:
 
     # Step 5: Raise error if all attempts fail
     raise RuntimeError(
-        "AI failed to generate a valid word after 3 attempts."
+        "AI failed to generate a valid word after {max_attempts} attempts."
     )
 
 def evaluate_creativity(word: str) -> bool:

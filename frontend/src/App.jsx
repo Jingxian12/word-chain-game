@@ -4,6 +4,10 @@
 import { useState } from "react";
 import "./App.css";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "http://127.0.0.1:8000";
+
 // Define the main React component
 function App() {
   // =============== 1. const -> Store variable using set [Array Destructuring] ===========
@@ -40,7 +44,7 @@ function App() {
   function handleApiError(err) {
     console.log("API Error:", err);
     if (err instanceof TypeError) {
-      setError("Unable to connect to the backend. Please ensure the FastAPI server is running.");
+      setError("Unable to connect to the server. Please try again later.");
     } else {
       setError(err.message);
     }
@@ -54,7 +58,7 @@ function App() {
 
     try {
       // - Send a POST request to the FastAPI backend
-      const response = await fetch("http://127.0.0.1:8000/game/start", {
+      const response = await fetch(`${API_BASE_URL}/game/start`, {
         method: "POST",
         // - Tell the backend that we are sending JSON
         headers: { "Content-Type": "application/json" },
@@ -104,7 +108,7 @@ function App() {
     try {
       // - Send the player's word to FastAPI
       const response = await fetch(
-        `http://127.0.0.1:8000/game/${game.session.game_id}/turn`,
+        `${API_BASE_URL}/game/${game.session.game_id}/turn`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -174,7 +178,7 @@ function App() {
     try {
       // Send a request to forfeit the game
       const response = await fetch(
-        `http://127.0.0.1:8000/game/${game.session.game_id}/quit`,
+        `${API_BASE_URL}/game/${game.session.game_id}/quit`,
         { method: "POST" }
       );
 
@@ -230,7 +234,7 @@ function App() {
     try {
       // - Encode the username before inserting it into the URL
       const response = await fetch(
-        `http://127.0.0.1:8000/stats/${encodeURIComponent(username.trim())}`
+        `${API_BASE_URL}/stats/${encodeURIComponent(username.trim())}`
       );
       // - Convert the response body into JavaScript data
       const data = await response.json();
@@ -261,7 +265,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/leaderboard"
+        `${API_BASE_URL}/leaderboard`
       );
       // - Parse the JSON response
       const data = await response.json();

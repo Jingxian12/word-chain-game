@@ -1,4 +1,5 @@
 # uvicorn main:app --reload
+import os
 import json
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -10,12 +11,18 @@ from game_service import start_game, play_round, quit_game
 app = FastAPI(title="Word Chain Game API")
 
 # Allow React Frontend sends requests to FastAPI
+allowed_origins=[
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
+frontend_url = os.getenv("FRONTEND_URL")
+
+if frontend_url:
+    allowed_origins.append(frontend_url)
+    
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
